@@ -55,7 +55,7 @@ Errors retain a safe code, status, field issues, and retry guidance. Correct the
 
 ## Tests and handoff
 
-`push_test_send` requires app/device plus `campaign_id` or paired title/body. Inspect `push_test_get`, notification trace, and device events; queued or provider-accepted does not mean displayed.
+`push_test_send` targets one app and device. Supply `campaign_id` or paired title/body for an alert. For a silent test, check `data_only_available` with `push_devices_get`, then pass `data_only: true` with a nonempty `data` object and omit all display and campaign fields. Inspect the detailed `push_test_get` trace for a delivery receipt.
 
 Live Activity start returns `test_id`. Use `push_live_activity_test_get`, update, and end with that handle. Test ownership, project, app, and device remain pinned throughout. End authorized sessions after testing.
 

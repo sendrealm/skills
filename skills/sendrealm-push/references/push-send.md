@@ -52,7 +52,9 @@ Use exactly one target style per request:
 
 Use `excluded_audiences` only with contact, external ID, email, or audience sends. Use `platforms` to restrict delivery to `web`, `android`, or `ios`.
 
-The API requires `app_id`, `notification.title`, `notification.body`, and one target style. Target arrays must not be empty.
+For a visible alert supply `app_id`, `notification.title`, `notification.body`, and a nonempty target.
+
+For direct data-only delivery, supply `app_id`, `data_only: true`, a nonempty `data` object and a direct target. Omit display fields, templates, audiences, scheduling and raw `web_subscriptions`. Use `platforms: ["web"]` for connected pages only. The 4096-byte limit includes Sendrealm metadata. Send a refresh signal and fetch sensitive data through an authenticated API.
 
 ## Direct Send Example
 

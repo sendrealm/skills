@@ -25,7 +25,13 @@ Source docs:
 
 Browser code uses `@sendrealm/react` and a public Sendrealm Push App ID. It must never use `SENDREALM_API_KEY`.
 
-## Requirements
+## Data-only delivery
+
+With `@sendrealm/react` 0.2.0 or later, register `Sendrealm.addSilentNotificationListener` and call `init({ appId, registerForDataOnlyPush: true })`. Read `event.payload.data`. This mode needs HTTPS or localhost, Web Crypto, local storage and streaming fetch. Skip service worker setup and the alert permission prompt.
+
+Use the generated `deviceId` or link the current user through `login()`. Call `logout()` when signing out. Only connected pages receive updates. Refresh state after reconnecting and handle duplicate events across tabs.
+
+## Requirements for visible Web Push
 
 - React 18 or newer.
 - Sendrealm Push App with Web provider active.

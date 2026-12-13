@@ -7,10 +7,10 @@ Use this workflow to prove the integration end to end without launching a campai
 1. Call `project_get` and confirm push capabilities.
 2. Call `push_apps_list`. Create an app with `push_apps_create` only when needed.
 3. Call `push_providers_list`. Report missing provider configuration and hand credential upload to the dashboard.
-4. Integrate the public push app ID in the device SDK and complete init, permission, registration, and login.
-5. Call `push_devices_list` with the app, platform, and environment. Choose a device with a provider token present and recent activity.
-6. Call `push_test_send` with exactly that app and device. Use title/body for an ad hoc test or `campaign_id` for a saved draft.
-7. Poll `push_test_get`. Then use `push_notifications_get` for the provider and client event timeline.
+4. Initialize the device SDK with the public app ID. For silent delivery, enable `registerForDataOnlyPush` and install the silent listener. The SDK can register without requesting alert permission.
+5. Call `push_devices_list` with the app, platform, and environment. Check `data_only_available` on `push_devices_get` for the selected device. A web page needs an active connection and can have no browser push token.
+6. Call `push_test_send` with exactly that app and device. Use title/body for a visible test or `campaign_id` for a saved draft. For a silent test, pass `data_only: true` and a nonempty `data` object and omit campaign and display fields.
+7. Poll `push_test_get` with `response_format: "detailed"`. A silent test can record a `delivery` receipt without any display, click or open. Diagnostics require `diagnostics.read`.
 
 Do not substitute a broad direct-send tool for `push_test_send`. MCP intentionally does not expose one.
 
